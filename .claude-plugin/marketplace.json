@@ -1,0 +1,12 @@
+{
+  "name": "security-kit",
+  "description": "Security Kit for Claude Code: review a repository, build a tailored security plan and fix it without breaking the app.",
+  "owner": { "name": "Pratham Verma" },
+  "plugins": [
+    {
+      "name": "securitykit",
+      "source": "./plugins/securitykit",
+      "description": "Review a repo, build a tailored security plan (153 controls + deep review of validation, injection, access control, race conditions, business logic, rate limits) and fix it safely."
+    }
+  ]
+}

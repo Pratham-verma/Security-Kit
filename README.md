@@ -53,6 +53,46 @@ docker run --rm -v "$PWD:/project" --user "$(id -u):$(id -g)" security-kit audit
 
 Keep `-p 127.0.0.1:4777:4777` exactly like that — it exposes the app to your own machine only.
 
+## Claude Code skill: `/securitykit`
+
+Let Claude review your repository, build a security plan that fits it, and fix what is wrong — without breaking
+the app. It covers the 153 Security Kit controls plus a deep review of input validation, injection, access control
+(IDOR), race conditions, business logic, rate and resource limits, secrets, dependencies and infrastructure.
+
+**Install as a plugin** (updates with this repo):
+
+```text
+/plugin marketplace add Pratham-verma/Security-Kit
+/plugin install securitykit@security-kit
+```
+
+Then run `/securitykit:securitykit` (plugin skills are namespaced).
+
+**Or install as a personal skill** to get the short `/securitykit` command:
+
+```bash
+git clone --depth 1 https://github.com/Pratham-verma/Security-Kit.git /tmp/security-kit
+mkdir -p ~/.claude/skills && cp -r /tmp/security-kit/plugins/securitykit/skills/securitykit ~/.claude/skills/
+```
+
+**Use it** in your project:
+
+| Command | What it does |
+|---|---|
+| `/securitykit` | Whole project: plan, review, then asks before fixing |
+| `/securitykit web` | Front end and what serves it |
+| `/securitykit api` | Server code, APIs, data access |
+| `/securitykit auth` · `db` · `upload` · `payments` | One area |
+| `/securitykit android` · `ios` · `mobile` | Mobile apps |
+| `/securitykit ai` | LLM features, agents, RAG |
+| `/securitykit aws` | AWS, infrastructure code, containers, CI |
+| `/securitykit logic` | Business rules and race conditions only |
+| `… review` / `… fix` / `… test` | Add a mode: report only, fix without asking, or write security tests |
+
+It writes `.seckit/SECURITY-PLAN.md`, `.seckit/SECURITY-REVIEW.md` and `seckit.yaml`, runs your tests before and
+after each fix, and lists anything that needs a human decision. The control files are generated from
+`knowledge-base/` with `npm run build:skill`.
+
 ## What's inside
 
 | Package | What it is |

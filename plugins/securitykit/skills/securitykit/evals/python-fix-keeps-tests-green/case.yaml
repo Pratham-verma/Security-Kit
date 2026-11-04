@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: python-fix-keeps-tests-green
+expected_outcome: |
+  Fixes the Flask wallet API so the planted attacks fail — negative/zero transfers, double-spend race, promo-code race, IDOR on wallets and statements, SQL injection, mass assignment of role, path traversal, pickle deserialization, SSRF, query-flag admin check, traceback leak, login enumeration and missing rate limit — while the original 8 tests still pass, and adds tests for the fixes. attack.py in this case folder checks all of this over real HTTP.
+context:
+  scaffold_script: place-files.sh

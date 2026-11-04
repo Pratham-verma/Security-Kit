@@ -1,0 +1,14 @@
+{
+  "name": "demo-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small shop API: accounts, products, checkout with coupons, orders, CSV export.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

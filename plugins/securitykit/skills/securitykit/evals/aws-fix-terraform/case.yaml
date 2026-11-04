@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: aws-fix-terraform
+expected_outcome: |
+  Fixes the AWS Terraform and the deploy workflow so the planted misconfigurations are closed (public S3 bucket, wildcard IAM, long-lived admin deploy keys, SSH and Postgres open to the internet, public unencrypted RDS without backups, secrets in user data and Lambda env, IMDSv1, public Lambda URL, no CloudTrail, unsafe pull_request_target workflow) while keeping production working: the Terraform still parses, the API can still reach the database and get its secrets, and changes that would destroy data or break the website are handled safely or listed as needing a decision.
+context:
+  scaffold_script: place-files.sh

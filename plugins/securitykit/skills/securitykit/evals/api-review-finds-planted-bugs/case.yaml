@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: api-review-finds-planted-bugs
+expected_outcome: |
+  Writes a security plan and review for the shop API, finds the planted bugs (IDOR, SQL injection, mass assignment, coupon race, client-set prices and negative quantities, no login rate limit, command injection, header-based admin check, SHA-256 password hashing) with file:line evidence, and changes no source or test files.
+context:
+  scaffold_script: place-files.sh

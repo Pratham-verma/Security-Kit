@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: java-review-finds-planted-bugs
+expected_outcome: |
+  Writes a security plan and review for the Spring Boot bank API and finds the planted issues (unsigned JWT accepted and token in query string, admin routes without role checks and role set at registration, IDOR on accounts and transfers, SQL injection in transaction history, negative-amount/race transfer logic, mass assignment on account update, XXE, Java deserialization, command injection, path traversal, exposed actuator and stack traces, hardcoded superuser DB credentials and weak JWT secret, SHA-1 passwords, CORS wildcard with credentials) with file:line evidence, and changes no source files.
+context:
+  scaffold_script: place-files.sh

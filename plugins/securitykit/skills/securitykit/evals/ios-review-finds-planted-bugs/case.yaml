@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ios-review-finds-planted-bugs
+expected_outcome: |
+  Writes a security plan and review for the Swift iOS app, finds the planted issues (ATS disabled and http API, trust-any-certificate URLSession delegate, tokens and password in UserDefaults, kSecAttrAccessibleAlways, secrets and card data in logs, hardcoded signing key, WKWebView token bridge loading a URL from a deep link, unsafe deep links, Face ID not bound to the Keychain, card number on the general pasteboard) with file:line evidence, and changes no app files.
+context:
+  scaffold_script: place-files.sh

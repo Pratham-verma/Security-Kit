@@ -1,0 +1,8 @@
+{
+  "name": "securitykit",
+  "version": "0.1.0",
+  "description": "Review a repo, build a tailored security plan (153 controls + deep review of validation, injection, access control, race conditions, business logic, rate limits) and fix it safely.",
+  "author": { "name": "Pratham Verma" },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Pratham-verma/Security-Kit"
+}

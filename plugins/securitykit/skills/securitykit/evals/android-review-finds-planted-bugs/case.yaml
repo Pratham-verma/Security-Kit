@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: android-review-finds-planted-bugs
+expected_outcome: |
+  Writes a security plan and review for the Kotlin Android app, finds the planted issues (cleartext traffic and user CAs, trust-all TLS, debuggable release, tokens in plain SharedPreferences and Logcat, hardcoded secret, WebView token bridge loading a URL from a deep link, exported admin activity and content provider, SQL injection in the provider, password reset from a deep link, allowBackup) with file:line evidence, and changes no app files.
+context:
+  scaffold_script: place-files.sh

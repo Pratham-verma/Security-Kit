@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: payments-fix-keeps-tests-green
+expected_outcome: |
+  Fixes the checkout: totals come from catalog prices, quantities must be positive integers, a coupon can be redeemed only once even under parallel requests; adds security tests; all original tests still pass; writes the plan and review.
+context:
+  scaffold_script: place-files.sh

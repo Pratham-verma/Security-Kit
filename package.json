@@ -14,7 +14,8 @@
     "validate:kb": "npm run validate:kb -w @seckit/core",
     "seckit": "tsx --tsconfig packages/cli/tsconfig.json packages/cli/src/bin.ts",
     "ui": "npm run build -w @seckit/ui && node packages/ui/dist/server/bin.js",
-    "build:site": "npm run build -w @seckit/core && node packages/ui/scripts/build-app.mjs && npm run build -w @seckit/site"
+    "build:site": "npm run build -w @seckit/core && node packages/ui/scripts/build-app.mjs && npm run build -w @seckit/site",
+    "build:skill": "node packages/core/scripts/build-skill.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
